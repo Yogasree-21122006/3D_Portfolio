@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { IntroLoader } from './components/IntroLoader';
 import { Hero } from './components/Hero';
@@ -11,13 +11,12 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
-import { ThreeHeroBackground } from './components/ThreeScene';
 import { CustomCursor } from './components/CustomCursor';
 
 export const App: React.FC = () => {
   const [showIntro, setShowIntro] = useState<boolean>(() => {
-    // Check if intro has already been viewed in this session
-    const hasViewed = sessionStorage.getItem('yoga_portfolio_intro_viewed');
+    // Show the interactive 3D Island gate on initial session entry
+    const hasViewed = sessionStorage.getItem('yoga_portfolio_island_v2');
     return !hasViewed;
   });
 
@@ -25,7 +24,7 @@ export const App: React.FC = () => {
 
   const handleIntroComplete = () => {
     setShowIntro(false);
-    sessionStorage.setItem('yoga_portfolio_intro_viewed', 'true');
+    sessionStorage.setItem('yoga_portfolio_island_v2', 'true');
   };
 
   const handleReplayIntro = () => {
@@ -37,11 +36,6 @@ export const App: React.FC = () => {
     <div className="relative min-h-screen bg-milk-pink text-dark-text overflow-x-hidden selection:bg-purple-light selection:text-purple-deep">
       {/* Custom Spring Cursor */}
       <CustomCursor />
-
-      {/* 3D Floating Three.js Canvas in Background (Mounts smoothly once intro completes) */}
-      {!showIntro && (
-        <ThreeHeroBackground />
-      )}
 
       {/* Cinematic Introduction */}
       {showIntro && (
@@ -56,7 +50,7 @@ export const App: React.FC = () => {
 
       {/* Main Sections */}
       <main className="relative z-10">
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <Hero onOpenResume={() => setIsResumeOpen(true)} introActive={showIntro} />
         <About />
         <Skills />
         <Projects />

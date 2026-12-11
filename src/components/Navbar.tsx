@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sparkles, FileText, Send, RotateCcw } from 'lucide-react';
+import { Menu, X, Sparkles, FileText, Send, Plane } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -118,12 +118,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro, onOpenResume }) =
           <div className="hidden sm:flex items-center gap-2">
             <button
               onClick={onReplayIntro}
-              title="Replay 6-second Cinematic Intro"
+              title="Open 3D Airplane Island"
               className="p-2 rounded-full text-dark-muted hover:text-purple-deep hover:bg-white/60 border border-transparent hover:border-purple-light/40 transition-all text-xs flex items-center gap-1"
-              aria-label="Replay Intro"
+              aria-label="Open 3D Airplane Island"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="text-[11px] font-semibold hidden xl:inline">Intro</span>
+              <Plane className="w-3.5 h-3.5" />
+              <span className="text-[11px] font-semibold hidden xl:inline">3D Island</span>
             </button>
 
             <button
@@ -204,8 +204,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onReplayIntro, onOpenResume }) =
                   }}
                   className="flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold text-dark-muted bg-white/50 border border-purple-light/30"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Replay 6s Cinematic Intro</span>
+                  <Plane className="w-3.5 h-3.5" />
+                  <span>Open 3D Airplane Island</span>
                 </button>
                 <button
                   onClick={() => {

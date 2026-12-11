@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Sparkles, ArrowRight, FileText, Send, ChevronDown, Award, Briefcase, Brain, ExternalLink } from 'lucide-react';
+import { Sparkles, ArrowRight, FileText, Send, Award, Briefcase, Brain, ExternalLink } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ThreeHeroBackground } from './ThreeScene';
 
 interface HeroProps {
   onOpenResume: () => void;
+  introActive?: boolean;
 }
 
 const ROLES = [
@@ -20,8 +22,21 @@ const FLOATING_BADGES = [
   { icon: Brain, text: "YOLOv8 & WebRTC", position: "top-1/2 -right-6 sm:-right-10", color: "from-sky-100 to-emerald-100 border-sky-200 text-sky-800" },
 ];
 
-export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenResume, introActive = false }) => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Dynamic role cycling
   useEffect(() => {
@@ -65,7 +80,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-mesh-pattern">
+    <section
+      ref={heroRef}
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-mesh-pattern"
+    >
+      {/* Ambient 3D Crystals (Mounts only after intro completes and pauses when scrolled past Hero) */}
+      {!introActive && <ThreeHeroBackground active={inView} />}
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center z-10">
         
         {/* Left Column: Greeting, Name, Role, Bio, CTAs */}

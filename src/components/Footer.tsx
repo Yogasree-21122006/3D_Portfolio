@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Heart, RotateCcw, Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Sparkles, Heart, Plane, Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface FooterProps {
@@ -37,8 +37,8 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro, onOpenResume }) =
         {/* Center Quick Navigation Links */}
         <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-dark-text/80">
           <button onClick={onReplayIntro} className="hover:text-purple-deep flex items-center gap-1 transition-colors">
-            <RotateCcw className="w-3 h-3 text-purple-deep" />
-            <span>Replay Cinematic Intro</span>
+            <Plane className="w-3 h-3 text-purple-deep" />
+            <span>View 3D Airplane Island</span>
           </button>
           <span>&bull;</span>
           <button onClick={onOpenResume} className="hover:text-purple-deep transition-colors">

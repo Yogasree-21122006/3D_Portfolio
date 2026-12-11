@@ -39,8 +39,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-        display: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', '"Work Sans"', 'Inter', 'sans-serif'],
+        display: ['Outfit', 'Poppins', '"Plus Jakarta Sans"', 'sans-serif'],
+        poppins: ['Poppins', '"Plus Jakarta Sans"', 'sans-serif'],
+        worksans: ['"Work Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(233, 213, 255, 0.37)',
@@ -48,6 +50,7 @@ export default {
         'soft-glow': '0 0 25px rgba(251, 207, 232, 0.6)',
         'purple-glow': '0 0 30px rgba(124, 58, 237, 0.25)',
         'card-lift': '0 20px 40px -15px rgba(124, 58, 237, 0.15)',
+        'card': '0px 10px 35px -4px rgba(67, 83, 255, 0.15), 0px 1.5px 4px -1px rgba(67, 83, 255, 0.2)',
       },
       backdropBlur: {
         xs: '2px',
